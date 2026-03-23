@@ -1,0 +1,1130 @@
+{
+  "info": {
+    "name": "Food Ordering POS",
+    "description": "",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Activity Feed",
+      "item": [
+        {
+          "name": "Get Activity Feed",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": {
+                "key": "token",
+                "value": "{{authToken}}",
+                "type": "string"
+              }
+            },
+            "description": "Get the grouped activity feed.\nActivities are grouped by userId + itemId + 5-minute time bucket.\n\nSupported query parameters:\n- branchId: filter by branch\n- from: ISO date string for start of date range\n- to: ISO date string for end of date range\n- page: page number (default 1)\n- limit: items per page (default 20, max 100)\n\nEach group includes a human-readable summary, the list of actions,\nand a time window indicating when the actions occurred.",
+            "url": {
+              "raw": "{{baseUrl}}/activity-feed?page=1&limit=10&branchId={{branchId}}",
+              "protocol": "",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "activity-feed?page=1&limit=10&branchId={{branchId}}"
+              ],
+              "query": [],
+              "variable": []
+            }
+          }
+        },
+        {
+          "name": "Get Feed by Item",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": {
+                "key": "token",
+                "value": "{{authToken}}",
+                "type": "string"
+              }
+            },
+            "description": "Get activity feed filtered by a specific item.\nReturns all grouped activities related to the item and its variants.",
+            "url": {
+              "raw": "{{baseUrl}}/activity-feed/item/{{itemId}}?page=1&limit=10",
+              "protocol": "",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "activity-feed",
+                "item",
+                "{{itemId}}?page=1&limit=10"
+              ],
+              "query": [],
+              "variable": []
+            }
+          }
+        },
+        {
+          "name": "Get Feed by User",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": {
+                "key": "token",
+                "value": "{{authToken}}",
+                "type": "string"
+              }
+            },
+            "description": "Get activity feed filtered by a specific user.\nReturns all grouped activities performed by the user.",
+            "url": {
+              "raw": "{{baseUrl}}/activity-feed/user/{{userId}}?page=1&limit=10",
+              "protocol": "",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "activity-feed",
+                "user",
+                "{{userId}}?page=1&limit=10"
+              ],
+              "query": [],
+              "variable": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Audit Logs",
+      "item": [
+        {
+          "name": "Get Audit Logs",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": {
+                "key": "token",
+                "value": "{{authToken}}",
+                "type": "string"
+              }
+            },
+            "description": "Query audit logs with filters and pagination.\n\nSupported query parameters:\n- entityType: ITEM, VARIANT, or VARIANT_PROPERTY\n- entityId: filter by specific entity\n- userId: filter by user who made the change\n- branchId: filter by branch\n- from: ISO date string for start of date range\n- to: ISO date string for end of date range\n- page: page number (default 1)\n- limit: items per page (default 20, max 100)",
+            "url": {
+              "raw": "{{baseUrl}}/audit-logs?page=1&limit=20",
+              "protocol": "",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "audit-logs?page=1&limit=20"
+              ],
+              "query": [],
+              "variable": []
+            }
+          }
+        },
+        {
+          "name": "Get Logs by Request ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": {
+                "key": "token",
+                "value": "{{authToken}}",
+                "type": "string"
+              }
+            },
+            "description": "Get all audit log entries for a specific request ID.\nThe requestId groups all changes made in a single API call,\nwhich is especially useful for bulk operations.",
+            "url": {
+              "raw": "{{baseUrl}}/audit-logs/request/{{requestId}}",
+              "protocol": "",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "audit-logs",
+                "request",
+                "{{requestId}}"
+              ],
+              "query": [],
+              "variable": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "disabled": false,
+                "type": "default"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "Authenticate and get a JWT token.\n\nAvailable users: admin1, manager1, manager2, staff1.\nThe token is automatically stored in the `authToken` environment variable\nand injected into all subsequent requests via the collection-level pre-request script.",
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "protocol": "",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"admin1\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {},
+                "exec": [
+                  "const body = pm.response.json();",
+                  "if (body && body.data && body.data.token) {",
+                  "  pm.environment.set(\"authToken\", body.data.token);",
+                  "  pm.environment.set(\"userId\", body.data.user.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Branches",
+      "item": [
+        {
+          "name": "Create Branch",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "disabled": false,
+                "type": "default"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": {
+                "key": "token",
+                "value": "{{authToken}}",
+                "type": "string"
+              }
+            },
+            "description": "Create a new branch under a store.\nNote: Branch creation may not have a dedicated route in the current version.\nUse the seed script (`npm run seed`) to pre-populate stores and branches,\nthen set the `branchId` environment variable manually from the database.",
+            "url": {
+              "raw": "{{baseUrl}}/branches",
+              "protocol": "",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "branches"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Downtown\",\n  \"storeId\": \"{{storeId}}\",\n  \"address\": \"123 Main Street, Downtown\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {},
+                "exec": [
+                  "const body = pm.response.json();",
+                  "if (body && body.data && body.data.id) {",
+                  "  pm.environment.set(\"branchId\", body.data.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List Branches",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": {
+                "key": "token",
+                "value": "{{authToken}}",
+                "type": "string"
+              }
+            },
+            "description": "List all branches.\nNote: Branch listing may not have a dedicated route in the current version.\nUse the seed script to create branches, then set `branchId` manually.",
+            "url": {
+              "raw": "{{baseUrl}}/branches",
+              "protocol": "",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "branches"
+              ],
+              "query": [],
+              "variable": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Items",
+      "item": [
+        {
+          "name": "Create Item",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "disabled": false,
+                "type": "default"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": {
+                "key": "token",
+                "value": "{{authToken}}",
+                "type": "string"
+              }
+            },
+            "description": "Create a new item under a specific branch.\nRequires authentication.\nThe productCode must be unique within the branch.\nOn success, the itemId is stored in the environment for subsequent requests.",
+            "url": {
+              "raw": "{{baseUrl}}/branches/{{branchId}}/items",
+              "protocol": "",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "branches",
+                "{{branchId}}",
+                "items"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Chicken Burger\",\n  \"brand\": \"BurgerKing\",\n  \"category\": \"Burgers\",\n  \"productCode\": \"BRG-001\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {},
+                "exec": [
+                  "const body = pm.response.json();",
+                  "if (body && body.data && body.data.id) {",
+                  "  pm.environment.set(\"itemId\", body.data.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Delete Item",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": {
+                "key": "token",
+                "value": "{{authToken}}",
+                "type": "string"
+              }
+            },
+            "description": "Delete an item by ID. Also cascade-deletes all variants belonging to the item.\nCreates a DELETE audit log entry with all final values.\nReturns 204 No Content on success.",
+            "url": {
+              "raw": "{{baseUrl}}/branches/{{branchId}}/items/{{itemId}}",
+              "protocol": "",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "branches",
+                "{{branchId}}",
+                "items",
+                "{{itemId}}"
+              ],
+              "query": [],
+              "variable": []
+            }
+          }
+        },
+        {
+          "name": "Get Item",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": {
+                "key": "token",
+                "value": "{{authToken}}",
+                "type": "string"
+              }
+            },
+            "description": "Get a single item by ID within a branch.\nReturns 404 if the item does not exist.",
+            "url": {
+              "raw": "{{baseUrl}}/branches/{{branchId}}/items/{{itemId}}",
+              "protocol": "",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "branches",
+                "{{branchId}}",
+                "items",
+                "{{itemId}}"
+              ],
+              "query": [],
+              "variable": []
+            }
+          }
+        },
+        {
+          "name": "List Items",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": {
+                "key": "token",
+                "value": "{{authToken}}",
+                "type": "string"
+              }
+            },
+            "description": "List all items in a branch with pagination.\nSupports query parameters: page, limit, category, brand.",
+            "url": {
+              "raw": "{{baseUrl}}/branches/{{branchId}}/items?page=1&limit=20",
+              "protocol": "",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "branches",
+                "{{branchId}}",
+                "items?page=1&limit=20"
+              ],
+              "query": [],
+              "variable": []
+            }
+          }
+        },
+        {
+          "name": "Update Item",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "disabled": false,
+                "type": "default"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": {
+                "key": "token",
+                "value": "{{authToken}}",
+                "type": "string"
+              }
+            },
+            "description": "Update an existing item. Only the provided fields are changed.\nCreates an audit log entry for the changed attributes.\nAt least one field must be provided.",
+            "url": {
+              "raw": "{{baseUrl}}/branches/{{branchId}}/items/{{itemId}}",
+              "protocol": "",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "branches",
+                "{{branchId}}",
+                "items",
+                "{{itemId}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Spicy Chicken Burger\",\n  \"category\": \"Spicy Burgers\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Rollback",
+      "item": [
+        {
+          "name": "Rollback Point in Time",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "disabled": false,
+                "type": "default"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": {
+                "key": "token",
+                "value": "{{authToken}}",
+                "type": "string"
+              }
+            },
+            "description": "Rollback an entity to a point-in-time.\nAll changes after the target timestamp are reverted in reverse order.\n\nRequired body fields:\n- entityType: ITEM, VARIANT, or VARIANT_PROPERTY\n- entityId: the entity to rollback\n- targetTimestamp: ISO date string of the target point in time\n\nAdd `?force=true` to skip conflict checks.",
+            "url": {
+              "raw": "{{baseUrl}}/rollback/entity",
+              "protocol": "",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rollback",
+                "entity"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"entityType\": \"ITEM\",\n  \"entityId\": \"{{itemId}}\",\n  \"targetTimestamp\": \"2025-01-01T00:00:00.000Z\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Rollback Single Entry",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": {
+                "key": "token",
+                "value": "{{authToken}}",
+                "type": "string"
+              }
+            },
+            "description": "Rollback a single audit log entry.\n- CREATE rollback -> deletes the entity\n- UPDATE rollback -> reverts attributes to their old values\n- DELETE rollback -> recreates the entity\n\nAdd `?force=true` to skip conflict checks and force the rollback.\nConflicts occur when the current entity state differs from what the audit log expects.",
+            "url": {
+              "raw": "{{baseUrl}}/audit-logs/{{logId}}/rollback",
+              "protocol": "",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "audit-logs",
+                "{{logId}}",
+                "rollback"
+              ],
+              "query": [],
+              "variable": []
+            }
+          }
+        },
+        {
+          "name": "Rollback by Request",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": {
+                "key": "token",
+                "value": "{{authToken}}",
+                "type": "string"
+              }
+            },
+            "description": "Rollback all changes from a specific request ID.\nChanges are reverted in reverse chronological order.\nThis is useful for undoing a bulk operation or any multi-change request.\n\nAdd `?force=true` to skip conflict checks.",
+            "url": {
+              "raw": "{{baseUrl}}/audit-logs/request/{{requestId}}/rollback",
+              "protocol": "",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "audit-logs",
+                "request",
+                "{{requestId}}",
+                "rollback"
+              ],
+              "query": [],
+              "variable": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Stores",
+      "item": [
+        {
+          "name": "Create Store",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "disabled": false,
+                "type": "default"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": {
+                "key": "token",
+                "value": "{{authToken}}",
+                "type": "string"
+              }
+            },
+            "description": "Create a new store.\nNote: Store creation may not have a dedicated route in the current version.\nUse the seed script (`npm run seed`) to pre-populate stores and branches.",
+            "url": {
+              "raw": "{{baseUrl}}/stores",
+              "protocol": "",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "stores"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"FoodCourt Express\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {},
+                "exec": [
+                  "const body = pm.response.json();",
+                  "if (body && body.data && body.data.id) {",
+                  "  pm.environment.set(\"storeId\", body.data.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List Stores",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": {
+                "key": "token",
+                "value": "{{authToken}}",
+                "type": "string"
+              }
+            },
+            "description": "List all stores.\nNote: Store listing may not have a dedicated route in the current version.\nUse the seed script to create stores, then query the database directly.",
+            "url": {
+              "raw": "{{baseUrl}}/stores",
+              "protocol": "",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "stores"
+              ],
+              "query": [],
+              "variable": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Variants",
+      "item": [
+        {
+          "name": "Bulk Update Variants",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "disabled": false,
+                "type": "default"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": {
+                "key": "token",
+                "value": "{{authToken}}",
+                "type": "string"
+              }
+            },
+            "description": "Bulk update multiple variants in a single transactional operation.\nIf any update fails, the entire transaction is rolled back.\nCreates individual audit log entries for each updated variant,\nall sharing the same requestId for grouping.",
+            "url": {
+              "raw": "{{baseUrl}}/items/{{itemId}}/variants/bulk",
+              "protocol": "",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "items",
+                "{{itemId}}",
+                "variants",
+                "bulk"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"updates\": [\n    {\n      \"variantId\": \"{{variantId}}\",\n      \"sellingPrice\": 14.99\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Create Variant",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "disabled": false,
+                "type": "default"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": {
+                "key": "token",
+                "value": "{{authToken}}",
+                "type": "string"
+              }
+            },
+            "description": "Create a new variant under an item.\nProperties is an optional key-value map for custom attributes like size, spiceLevel, etc.\nOn success, the variantId is stored in the environment.",
+            "url": {
+              "raw": "{{baseUrl}}/items/{{itemId}}/variants",
+              "protocol": "",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "items",
+                "{{itemId}}",
+                "variants"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"variantName\": \"Large\",\n  \"sellingPrice\": 12.99,\n  \"costPrice\": 6.50,\n  \"quantity\": 100,\n  \"properties\": {\n    \"size\": \"Large\",\n    \"spiceLevel\": \"Medium\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {},
+                "exec": [
+                  "const body = pm.response.json();",
+                  "if (body && body.data && body.data.id) {",
+                  "  pm.environment.set(\"variantId\", body.data.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Delete Property",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": {
+                "key": "token",
+                "value": "{{authToken}}",
+                "type": "string"
+              }
+            },
+            "description": "Remove a single property from a variant by key name.\nThe property key is passed in the URL path (e.g., /properties/spiceLevel).\nReturns 404 if the property does not exist on the variant.",
+            "url": {
+              "raw": "{{baseUrl}}/items/{{itemId}}/variants/{{variantId}}/properties/spiceLevel",
+              "protocol": "",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "items",
+                "{{itemId}}",
+                "variants",
+                "{{variantId}}",
+                "properties",
+                "spiceLevel"
+              ],
+              "query": [],
+              "variable": []
+            }
+          }
+        },
+        {
+          "name": "Delete Variant",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": {
+                "key": "token",
+                "value": "{{authToken}}",
+                "type": "string"
+              }
+            },
+            "description": "Delete a variant by ID.\nCreates a DELETE audit log entry with all final values.\nReturns 204 No Content on success.",
+            "url": {
+              "raw": "{{baseUrl}}/items/{{itemId}}/variants/{{variantId}}",
+              "protocol": "",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "items",
+                "{{itemId}}",
+                "variants",
+                "{{variantId}}"
+              ],
+              "query": [],
+              "variable": []
+            }
+          }
+        },
+        {
+          "name": "Get Variant",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": {
+                "key": "token",
+                "value": "{{authToken}}",
+                "type": "string"
+              }
+            },
+            "description": "Get a single variant by ID.\nReturns 404 if the variant does not exist under the given item.",
+            "url": {
+              "raw": "{{baseUrl}}/items/{{itemId}}/variants/{{variantId}}",
+              "protocol": "",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "items",
+                "{{itemId}}",
+                "variants",
+                "{{variantId}}"
+              ],
+              "query": [],
+              "variable": []
+            }
+          }
+        },
+        {
+          "name": "List Variants",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": {
+                "key": "token",
+                "value": "{{authToken}}",
+                "type": "string"
+              }
+            },
+            "description": "List all variants for an item.\nReturns variants sorted by creation date (newest first).",
+            "url": {
+              "raw": "{{baseUrl}}/items/{{itemId}}/variants",
+              "protocol": "",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "items",
+                "{{itemId}}",
+                "variants"
+              ],
+              "query": [],
+              "variable": []
+            }
+          }
+        },
+        {
+          "name": "Update Properties",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "disabled": false,
+                "type": "default"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": {
+                "key": "token",
+                "value": "{{authToken}}",
+                "type": "string"
+              }
+            },
+            "description": "Add or update properties on a variant.\nProperties are key-value pairs (e.g., size, spiceLevel, crustType).\nExisting properties not included in the request body are preserved.\nEach changed property generates a VARIANT_PROPERTY audit log entry.",
+            "url": {
+              "raw": "{{baseUrl}}/items/{{itemId}}/variants/{{variantId}}/properties",
+              "protocol": "",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "items",
+                "{{itemId}}",
+                "variants",
+                "{{variantId}}",
+                "properties"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"spiceLevel\": \"Hot\",\n  \"crustType\": \"Thin\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Update Variant",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "disabled": false,
+                "type": "default"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": {
+                "key": "token",
+                "value": "{{authToken}}",
+                "type": "string"
+              }
+            },
+            "description": "Update an existing variant. Only the provided fields are changed.\nCreates an audit log entry capturing the diff (old vs new values).\nAt least one field must be provided.",
+            "url": {
+              "raw": "{{baseUrl}}/items/{{itemId}}/variants/{{variantId}}",
+              "protocol": "",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "items",
+                "{{itemId}}",
+                "variants",
+                "{{variantId}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sellingPrice\": 14.99,\n  \"quantity\": 80\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "",
+      "type": "default"
+    },
+    {
+      "key": "branchId",
+      "value": "",
+      "type": "default"
+    },
+    {
+      "key": "authToken",
+      "value": "",
+      "type": "default"
+    },
+    {
+      "key": "itemId",
+      "value": "",
+      "type": "default"
+    },
+    {
+      "key": "userId",
+      "value": "",
+      "type": "default"
+    },
+    {
+      "key": "requestId",
+      "value": "",
+      "type": "default"
+    },
+    {
+      "key": "storeId",
+      "value": "",
+      "type": "default"
+    },
+    {
+      "key": "logId",
+      "value": "",
+      "type": "default"
+    },
+    {
+      "key": "variantId",
+      "value": "",
+      "type": "default"
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          "const token = pm.environment.get(\"authToken\");",
+          "if (token && token.length > 0) {",
+          "  pm.request.headers.upsert({",
+          "    key: \"Authorization\",",
+          "    value: \"Bearer \" + token",
+          "  });",
+          "}"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+meta {
+  name: Get Audit Logs
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/audit-logs?page=1&limit=20
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{authToken}}
+}
+
+docs {
+  Query audit logs with filters and pagination.
+
+  Supported query parameters:
+  - entityType: ITEM, VARIANT, or VARIANT_PROPERTY
+  - entityId: filter by specific entity
+  - userId: filter by user who made the change
+  - branchId: filter by branch
+  - from: ISO date string for start of date range
+  - to: ISO date string for end of date range
+  - page: page number (default 1)
+  - limit: items per page (default 20, max 100)
+}

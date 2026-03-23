@@ -1,0 +1,42 @@
+version: "3.9"
+services:
+  mongodb:
+    image: mongo:7
+    container_name: food-pos-mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    command: ["mongod", "--replSet", "rs0", "--bind_ip_all"]
+    healthcheck:
+      test: >
+        mongosh --eval "
+          try {
+            rs.status().ok && 1
+          } catch(e) {
+            rs.initiate({_id:'rs0', members:[{_id:0, host:'mongodb:27017'}]}) && 1
+          }
+        "
+      interval: 10s
+      timeout: 10s
+      retries: 10
+      start_period: 20s
+
+  backend:
+    build: .
+    container_name: food-pos-api
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - MONGODB_URI=mongodb://mongodb:27017/food-ordering-pos?replicaSet=rs0
+      - NODE_ENV=development
+      - JWT_SECRET=dev-secret-key
+      - AUDIT_MODE=enabled
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  mongo-data:

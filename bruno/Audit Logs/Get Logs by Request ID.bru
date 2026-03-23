@@ -1,0 +1,21 @@
+meta {
+  name: Get Logs by Request ID
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/audit-logs/request/{{requestId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{authToken}}
+}
+
+docs {
+  Get all audit log entries for a specific request ID.
+  The requestId groups all changes made in a single API call,
+  which is especially useful for bulk operations.
+}

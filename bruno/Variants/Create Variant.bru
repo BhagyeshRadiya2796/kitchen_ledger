@@ -1,0 +1,45 @@
+meta {
+  name: Create Variant
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/items/{{itemId}}/variants
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{authToken}}
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "variantName": "Large",
+    "sellingPrice": 12.99,
+    "costPrice": 6.50,
+    "quantity": 100,
+    "properties": {
+      "size": "Large",
+      "spiceLevel": "Medium"
+    }
+  }
+}
+
+script:post-response {
+  const body = res.getBody();
+  if (body && body.data && body.data.id) {
+    bru.setEnvVar("variantId", body.data.id);
+  }
+}
+
+docs {
+  Create a new variant under an item.
+  Properties is an optional key-value map for custom attributes like size, spiceLevel, etc.
+  On success, the variantId is stored in the environment.
+}

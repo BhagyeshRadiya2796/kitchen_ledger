@@ -1,0 +1,20 @@
+meta {
+  name: Get Variant
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/items/{{itemId}}/variants/{{variantId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{authToken}}
+}
+
+docs {
+  Get a single variant by ID.
+  Returns 404 if the variant does not exist under the given item.
+}

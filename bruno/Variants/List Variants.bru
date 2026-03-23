@@ -1,0 +1,20 @@
+meta {
+  name: List Variants
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/items/{{itemId}}/variants
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{authToken}}
+}
+
+docs {
+  List all variants for an item.
+  Returns variants sorted by creation date (newest first).
+}

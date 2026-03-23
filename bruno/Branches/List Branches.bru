@@ -1,0 +1,21 @@
+meta {
+  name: List Branches
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/branches
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{authToken}}
+}
+
+docs {
+  List all branches.
+  Note: Branch listing may not have a dedicated route in the current version.
+  Use the seed script to create branches, then set `branchId` manually.
+}

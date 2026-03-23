@@ -1,0 +1,6 @@
+{
+  "version": "1",
+  "name": "Food Ordering POS",
+  "type": "collection",
+  "ignore": ["node_modules", "dist"]
+}

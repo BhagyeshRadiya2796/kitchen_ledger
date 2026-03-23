@@ -1,0 +1,37 @@
+meta {
+  name: Bulk Update Variants
+  type: http
+  seq: 8
+}
+
+put {
+  url: {{baseUrl}}/items/{{itemId}}/variants/bulk
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{authToken}}
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "updates": [
+      {
+        "variantId": "{{variantId}}",
+        "sellingPrice": 14.99
+      }
+    ]
+  }
+}
+
+docs {
+  Bulk update multiple variants in a single transactional operation.
+  If any update fails, the entire transaction is rolled back.
+  Creates individual audit log entries for each updated variant,
+  all sharing the same requestId for grouping.
+}

@@ -1,0 +1,21 @@
+meta {
+  name: Delete Variant
+  type: http
+  seq: 5
+}
+
+delete {
+  url: {{baseUrl}}/items/{{itemId}}/variants/{{variantId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{authToken}}
+}
+
+docs {
+  Delete a variant by ID.
+  Creates a DELETE audit log entry with all final values.
+  Returns 204 No Content on success.
+}

@@ -1,0 +1,20 @@
+meta {
+  name: Get Feed by User
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/activity-feed/user/{{userId}}?page=1&limit=10
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{authToken}}
+}
+
+docs {
+  Get activity feed filtered by a specific user.
+  Returns all grouped activities performed by the user.
+}

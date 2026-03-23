@@ -1,0 +1,39 @@
+meta {
+  name: Rollback Point in Time
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/rollback/entity
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{authToken}}
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "entityType": "ITEM",
+    "entityId": "{{itemId}}",
+    "targetTimestamp": "2025-01-01T00:00:00.000Z"
+  }
+}
+
+docs {
+  Rollback an entity to a point-in-time.
+  All changes after the target timestamp are reverted in reverse order.
+
+  Required body fields:
+  - entityType: ITEM, VARIANT, or VARIANT_PROPERTY
+  - entityId: the entity to rollback
+  - targetTimestamp: ISO date string of the target point in time
+
+  Add `?force=true` to skip conflict checks.
+}

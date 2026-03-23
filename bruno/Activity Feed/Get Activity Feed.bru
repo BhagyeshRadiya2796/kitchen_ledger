@@ -1,0 +1,30 @@
+meta {
+  name: Get Activity Feed
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/activity-feed?page=1&limit=10&branchId={{branchId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{authToken}}
+}
+
+docs {
+  Get the grouped activity feed.
+  Activities are grouped by userId + itemId + 5-minute time bucket.
+
+  Supported query parameters:
+  - branchId: filter by branch
+  - from: ISO date string for start of date range
+  - to: ISO date string for end of date range
+  - page: page number (default 1)
+  - limit: items per page (default 20, max 100)
+
+  Each group includes a human-readable summary, the list of actions,
+  and a time window indicating when the actions occurred.
+}

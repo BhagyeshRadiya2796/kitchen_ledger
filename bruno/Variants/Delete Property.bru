@@ -1,0 +1,21 @@
+meta {
+  name: Delete Property
+  type: http
+  seq: 7
+}
+
+delete {
+  url: {{baseUrl}}/items/{{itemId}}/variants/{{variantId}}/properties/spiceLevel
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{authToken}}
+}
+
+docs {
+  Remove a single property from a variant by key name.
+  The property key is passed in the URL path (e.g., /properties/spiceLevel).
+  Returns 404 if the property does not exist on the variant.
+}

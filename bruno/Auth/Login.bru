@@ -1,0 +1,37 @@
+meta {
+  name: Login
+  type: http
+  seq: 0
+}
+
+post {
+  url: {{baseUrl}}/auth/login
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "userId": "admin1"
+  }
+}
+
+script:post-response {
+  const body = res.getBody();
+  if (body && body.data && body.data.token) {
+    bru.setEnvVar("authToken", body.data.token);
+    bru.setEnvVar("userId", body.data.user.id);
+  }
+}
+
+docs {
+  Authenticate and get a JWT token.
+
+  Available users: admin1, manager1, manager2, staff1.
+  The token is automatically stored in the `authToken` environment variable
+  and injected into all subsequent requests via the collection-level pre-request script.
+}

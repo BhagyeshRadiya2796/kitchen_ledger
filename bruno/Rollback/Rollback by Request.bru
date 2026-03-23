@@ -1,0 +1,23 @@
+meta {
+  name: Rollback by Request
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/audit-logs/request/{{requestId}}/rollback
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{authToken}}
+}
+
+docs {
+  Rollback all changes from a specific request ID.
+  Changes are reverted in reverse chronological order.
+  This is useful for undoing a bulk operation or any multi-change request.
+
+  Add `?force=true` to skip conflict checks.
+}

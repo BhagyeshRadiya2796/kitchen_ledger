@@ -1,0 +1,21 @@
+meta {
+  name: Delete Item
+  type: http
+  seq: 5
+}
+
+delete {
+  url: {{baseUrl}}/branches/{{branchId}}/items/{{itemId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{authToken}}
+}
+
+docs {
+  Delete an item by ID. Also cascade-deletes all variants belonging to the item.
+  Creates a DELETE audit log entry with all final values.
+  Returns 204 No Content on success.
+}

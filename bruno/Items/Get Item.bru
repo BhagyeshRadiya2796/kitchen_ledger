@@ -1,0 +1,20 @@
+meta {
+  name: Get Item
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/branches/{{branchId}}/items/{{itemId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{authToken}}
+}
+
+docs {
+  Get a single item by ID within a branch.
+  Returns 404 if the item does not exist.
+}

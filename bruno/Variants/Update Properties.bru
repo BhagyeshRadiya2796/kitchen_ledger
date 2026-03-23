@@ -1,0 +1,33 @@
+meta {
+  name: Update Properties
+  type: http
+  seq: 6
+}
+
+put {
+  url: {{baseUrl}}/items/{{itemId}}/variants/{{variantId}}/properties
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{authToken}}
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "spiceLevel": "Hot",
+    "crustType": "Thin"
+  }
+}
+
+docs {
+  Add or update properties on a variant.
+  Properties are key-value pairs (e.g., size, spiceLevel, crustType).
+  Existing properties not included in the request body are preserved.
+  Each changed property generates a VARIANT_PROPERTY audit log entry.
+}

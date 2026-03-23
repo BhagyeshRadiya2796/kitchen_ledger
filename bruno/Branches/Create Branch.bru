@@ -1,0 +1,41 @@
+meta {
+  name: Create Branch
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/branches
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{authToken}}
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "name": "Downtown",
+    "storeId": "{{storeId}}",
+    "address": "123 Main Street, Downtown"
+  }
+}
+
+script:post-response {
+  const body = res.getBody();
+  if (body && body.data && body.data.id) {
+    bru.setEnvVar("branchId", body.data.id);
+  }
+}
+
+docs {
+  Create a new branch under a store.
+  Note: Branch creation may not have a dedicated route in the current version.
+  Use the seed script (`npm run seed`) to pre-populate stores and branches,
+  then set the `branchId` environment variable manually from the database.
+}

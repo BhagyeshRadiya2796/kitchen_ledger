@@ -1,0 +1,25 @@
+meta {
+  name: Rollback Single Entry
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/audit-logs/{{logId}}/rollback
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{authToken}}
+}
+
+docs {
+  Rollback a single audit log entry.
+  - CREATE rollback -> deletes the entity
+  - UPDATE rollback -> reverts attributes to their old values
+  - DELETE rollback -> recreates the entity
+
+  Add `?force=true` to skip conflict checks and force the rollback.
+  Conflicts occur when the current entity state differs from what the audit log expects.
+}

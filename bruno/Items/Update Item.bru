@@ -1,0 +1,32 @@
+meta {
+  name: Update Item
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{baseUrl}}/branches/{{branchId}}/items/{{itemId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{authToken}}
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "name": "Spicy Chicken Burger",
+    "category": "Spicy Burgers"
+  }
+}
+
+docs {
+  Update an existing item. Only the provided fields are changed.
+  Creates an audit log entry for the changed attributes.
+  At least one field must be provided.
+}

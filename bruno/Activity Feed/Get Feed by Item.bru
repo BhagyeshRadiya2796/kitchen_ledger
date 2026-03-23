@@ -1,0 +1,20 @@
+meta {
+  name: Get Feed by Item
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/activity-feed/item/{{itemId}}?page=1&limit=10
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{authToken}}
+}
+
+docs {
+  Get activity feed filtered by a specific item.
+  Returns all grouped activities related to the item and its variants.
+}

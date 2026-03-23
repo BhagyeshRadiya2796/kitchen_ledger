@@ -1,0 +1,21 @@
+meta {
+  name: List Stores
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/stores
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{authToken}}
+}
+
+docs {
+  List all stores.
+  Note: Store listing may not have a dedicated route in the current version.
+  Use the seed script to create stores, then query the database directly.
+}

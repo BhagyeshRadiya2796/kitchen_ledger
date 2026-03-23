@@ -1,0 +1,32 @@
+meta {
+  name: Update Variant
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{baseUrl}}/items/{{itemId}}/variants/{{variantId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{authToken}}
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "sellingPrice": 14.99,
+    "quantity": 80
+  }
+}
+
+docs {
+  Update an existing variant. Only the provided fields are changed.
+  Creates an audit log entry capturing the diff (old vs new values).
+  At least one field must be provided.
+}

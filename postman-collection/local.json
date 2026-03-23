@@ -1,0 +1,73 @@
+{
+  "name": "local",
+  "variables": [
+    {
+      "name": "baseUrl",
+      "value": "http://localhost:3000/api",
+      "type": "text",
+      "enabled": true,
+      "secret": false
+    },
+    {
+      "name": "authToken",
+      "value": "",
+      "type": "text",
+      "enabled": true,
+      "secret": false
+    },
+    {
+      "name": "userId",
+      "value": "admin1",
+      "type": "text",
+      "enabled": true,
+      "secret": false
+    },
+    {
+      "name": "storeId",
+      "value": "",
+      "type": "text",
+      "enabled": true,
+      "secret": false
+    },
+    {
+      "name": "branchId",
+      "value": "",
+      "type": "text",
+      "enabled": true,
+      "secret": false
+    },
+    {
+      "name": "itemId",
+      "value": "",
+      "type": "text",
+      "enabled": true,
+      "secret": false
+    },
+    {
+      "name": "variantId",
+      "value": "",
+      "type": "text",
+      "enabled": true,
+      "secret": false
+    },
+    {
+      "name": "requestId",
+      "value": "",
+      "type": "text",
+      "enabled": true,
+      "secret": false
+    },
+    {
+      "name": "logId",
+      "value": "",
+      "type": "text",
+      "enabled": true,
+      "secret": false
+    }
+  ],
+  "info": {
+    "type": "postman-environment",
+    "exportedAt": "2026-03-23T00:00:00.000Z",
+    "description": "Local development environment. Run Login request first to populate authToken. Other IDs are populated by seed data or post-response scripts."
+  }
+}
